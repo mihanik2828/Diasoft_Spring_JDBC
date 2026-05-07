@@ -2,50 +2,50 @@ package ru.diasoft.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.diasoft.dao.GenreDao;
 import ru.diasoft.model.Genre;
+import ru.diasoft.repository.GenreRepository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class GenreService {
-    private final GenreDao genreDao;
+    private final GenreRepository GenreRepository;
 
-    public GenreService(GenreDao genreDao) {
-        this.genreDao = genreDao;
+    public GenreService(GenreRepository GenreRepository) {
+        this.GenreRepository = GenreRepository;
     }
 
     @Transactional(readOnly = true)
     public List<Genre> getAllGenres() {
-        return genreDao.findAll();
+        return GenreRepository.findAll();
     }
 
     @Transactional(readOnly = true)
     public Optional<Genre> getGenreById(Long id) {
-        return genreDao.findById(id);
+        return GenreRepository.findById(id);
     }
 
     @Transactional
     public Genre createGenre(String name) {
-        Genre genre = new Genre(null, name);
-        return genreDao.save(genre);
+        Genre Genre = new Genre(null, name);
+        return GenreRepository.save(Genre);
     }
 
     @Transactional
     public Optional<Genre> updateGenre(Long id, String name) {
-        return genreDao.findById(id)
-                .map(genre -> {
-                    genre.setName(name);
-                    return genreDao.save(genre);
+        return GenreRepository.findById(id)
+                .map(Genre -> {
+                    Genre.setName(name);
+                    return GenreRepository.save(Genre);
                 });
     }
 
     @Transactional
     public boolean deleteGenre(Long id) {
-        return genreDao.findById(id)
-                .map(genre -> {
-                    genreDao.deleteById(id);
+        return GenreRepository.findById(id)
+                .map(Genre -> {
+                    GenreRepository.delete(Genre);
                     return true;
                 })
                 .orElse(false);
