@@ -20,3 +20,11 @@ CREATE TABLE books (
                        FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE CASCADE,
                        FOREIGN KEY (genre_id) REFERENCES genres(id) ON DELETE CASCADE
 );
+
+CREATE TABLE comments (
+                          id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                          text VARCHAR(1000) NOT NULL,
+                          book_id BIGINT NOT NULL,
+                          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                          FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+);
